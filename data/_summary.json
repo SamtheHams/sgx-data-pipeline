@@ -1,0 +1,262 @@
+{
+  "generated_at": "2026-12-05T10:15:25.128Z",
+  "start": "2025-12-31",
+  "source": "Yahoo Finance via yahoo-finance2",
+  "tickers": {
+    "^STI": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 5008.41015625
+    },
+    "D05.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 66.69999694824219
+    },
+    "O39.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 27.15999984741211
+    },
+    "U11.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 36.290000915527344
+    },
+    "Z74.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 4.110000133514404
+    },
+    "S68.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 20.559999465942383
+    },
+    "BN4.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 8.59000015258789
+    },
+    "C38U.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 2.259999990463257
+    },
+    "J36.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 61.560001373291016
+    },
+    "S63.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 9.010000228881836
+    },
+    "C6L.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 6.440000057220459
+    },
+    "BS6.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 4.269999980926514
+    },
+    "S58.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 3.549999952316284
+    },
+    "U96.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 5.710000038146973
+    },
+    "F34.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 2.7699999809265137
+    },
+    "G13.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 0.5149999856948853
+    },
+    "9CI.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 2.2100000381469727
+    },
+    "U14.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 7.320000171661377
+    },
+    "C09.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 6.309999942779541
+    },
+    "5E2.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 1.25
+    },
+    "V03.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 13.989999771118164
+    },
+    "A17U.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 2.0899999141693115
+    },
+    "ME8U.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 1.6399999856948853
+    },
+    "M44U.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 1.0099999904632568
+    },
+    "AJBU.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 2.0199999809265137
+    },
+    "H78.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 8.880000114440918
+    },
+    "N2IU.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 1.100000023841858
+    },
+    "J69U.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 2.069999933242798
+    },
+    "BUOU.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 0.800000011920929
+    },
+    "Y92.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 0.41999998688697815
+    },
+    "D01.SI": {
+      "rows": 233,
+      "last_date": "2026-12-04",
+      "last_close": 3.569999933242798
+    },
+    "^GSPC": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 7297.06982421875
+    },
+    "SPY": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 728.0800170898438
+    },
+    "XLK": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 160.80999755859375
+    },
+    "XLF": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 56.45000076293945
+    },
+    "XLV": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 185.3800048828125
+    },
+    "XLY": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 119.94999694824219
+    },
+    "XLC": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 108.02999877929688
+    },
+    "XLI": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 170.64999389648438
+    },
+    "XLP": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 92.62000274658203
+    },
+    "XLE": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 62.90999984741211
+    },
+    "XLU": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 44.40999984741211
+    },
+    "XLRE": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 44.36000061035156
+    },
+    "XLB": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 52.59000015258789
+    },
+    "AAPL": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 345.8699951171875
+    },
+    "MSFT": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 450
+    },
+    "NVDA": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 138.80999755859375
+    },
+    "GOOGL": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 285.3900146484375
+    },
+    "AMZN": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 254.52000427246094
+    },
+    "META": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 625.7000122070312
+    },
+    "TSLA": {
+      "rows": 234,
+      "last_date": "2026-12-04",
+      "last_close": 410.6499938964844
+    }
+  }
+}
