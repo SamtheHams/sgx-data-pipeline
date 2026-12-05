@@ -1,0 +1,7 @@
+{
+  "name": "sgx-data-pipeline",
+  "private": true,
+  "type": "module",
+  "scripts": { "fetch": "node scripts/fetch.mjs" },
+  "dependencies": { "yahoo-finance2": "^2.13.3" }
+}
