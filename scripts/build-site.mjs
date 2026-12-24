@@ -8,6 +8,19 @@ const YURL = "https://finance.yahoo.com/";
 const safe = (s) => s.replace(/[^A-Za-z0-9]/g, "_");
 const r2 = (x, n = 2) => (x == null || !Number.isFinite(x) ? null : +x.toFixed(n));
 
+
+/* Bars dated the fetch day are only kept if the market had closed when the data was fetched
+   (a run delayed into trading hours would otherwise store intraday prices as a "close"). */
+const FETCHED_AT = (() => { try { return JSON.parse(fs.readFileSync(`${DATA}/_summary.json`, "utf8")).generated_at || null; } catch { return null; } })();
+function localParts(iso, tz) { const f = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date(iso)); const g = (t) => f.find((x) => x.type === t).value; return { date: `${g("year")}-${g("month")}-${g("day")}`, mins: (+g("hour") % 24) * 60 + +g("minute") }; }
+function openBarDate(sym) {
+  if (!FETCHED_AT) return null;
+  const sg = sym.endsWith(".SI") || sym === "^STI", us = !/\.[A-Z]{1,2}$/.test(sym);
+  const [tz, closeMins] = sg ? ["Asia/Singapore", 17 * 60 + 30] : sym.endsWith(".HK") ? ["Asia/Hong_Kong", 16 * 60 + 30] : sym.endsWith(".T") ? ["Asia/Tokyo", 15 * 60 + 30] : sym.endsWith(".KS") ? ["Asia/Seoul", 16 * 60] : sym.endsWith(".AX") ? ["Australia/Sydney", 16 * 60 + 30] : us ? ["America/New_York", 16 * 60 + 30] : [null, 0];
+  if (!tz) return null;
+  const p = localParts(FETCHED_AT, tz);
+  return p.mins < closeMins ? p.date : null;
+}
 function csvPath(sym) { const a = `${DATA}/px/${safe(sym)}.csv`, b = `${DATA}/${safe(sym)}.csv`; return fs.existsSync(a) ? a : fs.existsSync(b) ? b : null; }
 function load(sym, field = "close") {
   const f = csvPath(sym);
@@ -15,9 +28,10 @@ function load(sym, field = "close") {
   const [head, ...lines] = fs.readFileSync(f, "utf8").trim().split("\n");
   const cols = head.split(",");
   const ci = cols.indexOf(field) >= 0 ? cols.indexOf(field) : cols.indexOf("close");
-  const m = new Map();
+  const m = new Map(), skip = openBarDate(sym);
   for (const l of lines) {
     const p = l.split(",");
+    if (skip && p[0] === skip) continue;
     const v = parseFloat(p[ci]);
     if (/^\d{4}-\d{2}-\d{2}$/.test(p[0]) && Number.isFinite(v) && v > 0) m.set(p[0], v);
   }
@@ -162,8 +176,10 @@ if (fs.existsSync(pxDir)) for (const file of fs.readdirSync(pxDir).filter((f) =>
   const meta = fs.existsSync(metaF) ? JSON.parse(fs.readFileSync(metaF, "utf8")) : {};
   const sym = meta.sym || file.replace(/\.csv$/, "");
   const o = { ccy: meta.currency || null, name: meta.name && meta.name !== sym ? meta.name : null, d: [], o: [], h: [], l: [], c: [], a: [], v: [] };
+  const skipD = openBarDate(sym);
   for (const ln of lines) {
     const p = ln.split(","), c = parseFloat(p[ix("close")]);
+    if (skipD && p[0] === skipD) continue;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(p[0]) || !(c > 0)) continue;
     const num = (k) => { const v = parseFloat(p[ix(k)]); return Number.isFinite(v) ? v : null; };
     const adj = num("adjclose");
